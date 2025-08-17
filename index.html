@@ -1,0 +1,41 @@
+<html>
+	<head>
+		<title>Dollar-Rupees By Poorav</title>
+		<style>
+			*{font-size:40px; text-align:center;}
+			body{background-color:linen;}
+			h2{border:2px solid red;}
+		</style>
+	</head>
+	<body>
+		<h1>Dollar-Rupees App</h1>
+		<form onsubmit={convert()}>
+			<input type="number"	step="0.01"	id="amt"	placeholder="Enter amt in $" />
+			<br/><br/>
+			<input type="submit"	value="Convert to Rs" />
+		</form>
+			<h2 id="msg" />
+	
+		<script>
+			function convert()
+			{
+				event.preventDefault();
+				let msg=document.getElementById("msg");
+				let amt=document.getElementById("amt");
+				
+				let url="https://api.exchangerate-api.com/v4/latest/USD";
+				fetch(url)
+				.then(res=>res.json())
+				.then(data=>{
+					let DOLLAR=data["rates"]["INR"];
+					let aid=parseFloat(amt.value);
+					let air=aid*DOLLAR;
+					msg.innerHTML="\u20B9" + air.toFixed(2);
+			})
+			.catch(err=>{
+				console.log("issue" + err);
+			});
+			}
+		</script>
+	</body>
+</html>
